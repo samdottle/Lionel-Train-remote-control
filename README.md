@@ -1,6 +1,6 @@
 # Lionel O27 Controller — Proto V1.0
 
-**Current development pair: UI v1.10 SC DRAFT · FW v1.19 SC DRAFT**
+**Current development pair: UI v1.11 SC DRAFT · FW v1.19 SC DRAFT**
 
 **Last verbally confirmed tested pair:** UI v1.9 + FW v1.17.
 
@@ -49,17 +49,17 @@ FW v1.19 removes the separate START point. Throttle is now a direct linear map:
 
 The firmware absolute servo envelope is 500–2500 µs.
 
-## UI v1.10 SC DRAFT
+## UI v1.11 SC DRAFT
 
 The root Web Bluetooth PWA restores the **0–100 speed slider**.
 
 - Slider display updates continuously while dragging.
 - One BLE throttle command is sent when the slider is released.
 - STOP sends 0% immediately.
-- Horn remains press-and-hold.
+- Horn remains press-and-hold; Android long-press browser menus are suppressed on train-control buttons.
 - Reverse remains a momentary tap.
 - Calibration is simplified to **HOME / MAX**.
-- Service-worker cache: `o27-v1.10`.
+- Service-worker cache: `o27-v1.11`.
 
 The published app is:
 
@@ -101,7 +101,7 @@ MG90D HOME/MAX calibration is stored in NVS namespace `o27d270`.
 
 ## Repository layout
 
-- `index.html` — live root PWA, UI v1.10 SC DRAFT
+- `index.html` — live root PWA, UI v1.11 SC DRAFT
 - `sw.js` — service worker
 - `manifest.json` — PWA manifest
 - `firmware/fw_v1_19/fw_v1_19.ino` — current MG90D firmware draft
