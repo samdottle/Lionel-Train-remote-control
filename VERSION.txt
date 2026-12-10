@@ -1,8 +1,8 @@
 Lionel O27 Controller
 Project release: Proto V1.0
-UI: v1.10 SC DRAFT
+UI: v1.11 SC DRAFT
 Firmware: FW v1.19 SC DRAFT
 Throttle servo: HOOYIJ MG90D-270
 HOME: 1000 us (~3 VAC bench)
 MAX: 2350 us (~17 VAC bench)
-Date: 2026-12-09
+Date: 2026-12-10
