@@ -1,9 +1,8 @@
 # Lionel O27 Controller — Proto V1.0
 
-**Current matched release: UI v1.5 · FW v1.13**
+**Current development pair: UI v1.10 SC DRAFT · FW v1.19 SC DRAFT**
 
-UI v1.7 / FW v1.16 is untested on hardware.
-UI v1.8 / FW v1.17 is untested on hardware.
+**Last verbally confirmed tested pair:** UI v1.9 + FW v1.17.
 
 <!-- PROTO-HERO-START -->
 <p align="center">
@@ -15,128 +14,104 @@ UI v1.8 / FW v1.17 is untested on hardware.
 <h2 align="center">Operational Proto V1.0</h2>
 
 <p align="center">
-  <strong>Arduino Nano ESP32 · BLE Remote Control · MG90S Throttle</strong><br>
-  <strong>UI v1.5 · FW v1.13</strong>
+  <strong>Arduino Nano ESP32 · BLE Remote Control · Servo-Driven Throttle</strong>
 </p>
 
-This is the completed operational prototype of the remotely controllable
-**Lionel AC1803000 O27 train controller**. The original controller housing and
-manual controls are retained while adding Bluetooth remote operation through an
-Arduino Nano ESP32.
+The project is a remotely controllable **Lionel AC1803000 O27 train controller**.
+The original controller housing and manual controls are retained while Bluetooth
+remote operation is added through an Arduino Nano ESP32.
 
 The front panel provides **Whistle**, **Reverse**, **Speed**, **Power On**, and
-**Local / Remote** controls. In Local mode the controller can be operated from
-the physical panel; in Remote mode the throttle, whistle, and reverse functions
-are controlled from the Web Bluetooth PWA.
+**Local / Remote** controls.
 
 <p align="center">
   <img src="docs/photos/Proto_V1.0_operational_angle_web.jpg"
        alt="Lionel O27 Controller Proto V1.0 alternate operational view"
        width="520">
 </p>
-
-> **Prototype status:** Operational hardware. Proto V1.0 uses UI v1.5 and
-> FW v1.13.
-
 <!-- PROTO-HERO-END -->
 
-A BLE remote-control retrofit for the Lionel AC1803000 O27 controller using
-an **Arduino Nano ESP32**, an **MG90S positional servo** for the stock speed
-pot, and two **5 V Omron G6N-2-Y relays** for Whistle and Reverse.
+## Current MG90D development
 
-The installable control app is the Web Bluetooth PWA at the repository root.
-Wiring is documented in [`docs/WIRING_PROTO_V1.0.md`](./docs/WIRING_PROTO_V1.0.md).
-Firmware notes are in [`firmware/README.md`](./firmware/README.md).
+The throttle actuator is being changed from the MG90S to a **HOOYIJ MG90D-270**
+positional servo to gain more usable speed-control resolution.
 
-## Proto V1.0 architecture
+Current bench calibration supplied by Sam:
 
-- **Throttle actuator:** MG90S servo, signal on Nano `D2`.
-- **Throttle HOME/OFF:** `1000 us`, full clockwise viewed looking down at the
-  top of the MG90S.
-- **100% UI throttle:** `2200 us`. Full native-pot travel is intentionally not
-  required.
-- **Startup:** command HOME, hold PWM for 1200 ms, then remove PWM so the servo
-  is not left holding at the home position. PWM automatically re-enables on
-  the first later throttle movement.
-- **Reverse relay:** Nano `D6`, active-HIGH into a 2N2222 low-side driver.
-- **Whistle relay:** Nano `D7`, active-HIGH into a 2N2222 low-side driver.
-- **Local/Remote switch:** Nano `D8`.
-- **Local throttle pot:** Nano `A0`.
-- **Control app:** installable Web Bluetooth PWA at the repository root
-  (`index.html`).
-- **UI v1.5:** full 0–100 dial face; slider sends one speed command only when
-  released.
-- **Local takeover:** Remote→Local uses soft pickup; the local pot must reach
-  or cross the current throttle before it takes control.
+- **HOME / STOP:** 1000 µs ≈ 3 VAC track
+- **MAX:** 2350 µs ≈ 17 VAC track
 
-## Repository layout
+FW v1.19 removes the separate START point. Throttle is now a direct linear map:
 
-- `firmware/Lionel_O27_Controller_Nano_ESP32_FW_v1_13/` — authoritative
-  Arduino Nano ESP32 firmware.
-- Repository root — UI v1.5 PWA (`index.html`, `sw.js`, `manifest.json`,
-  `icon-192.png`, `icon-512.png`, `.nojekyll`, `make_icons.py`). No build step.
-  GitHub Pages serves this directory.
-- `docs/WIRING_PROTO_V1.0.md` — current wiring reference.
-- `docs/photos/` — operational prototype photos used above.
+- 0% → HOME
+- 100% → MAX
+- every intermediate slider percentage maps proportionally between them
 
-## Web app
+The firmware absolute servo envelope is 500–2500 µs.
 
-The app is a single-file React-via-CDN Web Bluetooth PWA. There is no build
-step. Use a Web Bluetooth-capable Chromium browser. The published site is
-[https://samdottle.github.io/Lionel-Train-remote-control/](https://samdottle.github.io/Lionel-Train-remote-control/).
+## UI v1.10 SC DRAFT
 
-### UI v1.5
-- Entire 0–100 speed dial is visible.
-- Major labels: 0, 25, 50, 75, 100.
-- Slider display moves continuously while dragging.
-- One throttle BLE write is sent on slider release.
-- Horn is press-and-hold.
-- Reverse is a momentary tap with visible pressed feedback.
+The root Web Bluetooth PWA restores the **0–100 speed slider**.
 
-### BLE transport
-Throttle, Horn, and Reverse have independent characteristics and state. Their
-writes pass through one promise queue only because Android/Chrome Web Bluetooth
-does not allow overlapping GATT operations.
+- Slider display updates continuously while dragging.
+- One BLE throttle command is sent when the slider is released.
+- STOP sends 0% immediately.
+- Horn remains press-and-hold.
+- Reverse remains a momentary tap.
+- Calibration is simplified to **HOME / MAX**.
+- Service-worker cache: `o27-v1.10`.
 
-### PWA updates
-Service-worker cache: `o27-v1.5`. Navigation is network-first to reduce stale
-GitHub Pages installs after deployment.
+The published app is:
 
-## Prototype photos
+https://samdottle.github.io/Lionel-Train-remote-control/
 
-Optimized photos in [`docs/photos/`](./docs/photos/) are used in this README.
+## FW v1.19 SC DRAFT
 
-- [`Operational front view`](./docs/photos/Proto_V1.0_operational_front_web.jpg)
-- [`Operational alternate view`](./docs/photos/Proto_V1.0_operational_angle_web.jpg)
+Authoritative sketch:
 
-## First servo/coupling setup
+`firmware/fw_v1_19/fw_v1_19.ino`
 
-On the first power-up, leave the MG90S coupling loose or disconnected.
-FW v1.13 commands the servo to `1000 us`, its full-clockwise HOME position.
-Place the AC1803000 speed pot at OFF and tighten the coupling in that
-alignment.
+Preserved architecture:
 
-There is no stepper homing search, no intentional stall, no current-sensing
-home routine, and no home switch.
+- Arduino Nano ESP32
+- MG90D signal on `D2`
+- native ESP32 LEDC PWM, 50 Hz
+- startup HOME command then PWM release
+- Remote→Local soft pickup
+- Local→Remote bumpless transfer
+- Reverse relay `D6`, active-HIGH through 2N2222
+- Whistle relay `D7`, active-HIGH through 2N2222
+- Local/Remote switch `D8`
+- Local pot `A0`
+- Reverse 150 ms pulse
+- Whistle 5 s safety cutoff
+- existing BLE UUIDs and transport protocol
+
+MG90D HOME/MAX calibration is stored in NVS namespace `o27d270`.
 
 ## BLE API
 
-The protocol is unchanged from the earlier matched releases:
-
 | Characteristic | Payload |
 |---|---|
-| Throttle | one binary byte, `0..100` |
-| Horn | one byte: nonzero = held, `0` = released |
-| Direction | any write requests one Reverse pulse |
-| Status | JSON `{"throttle":0-100,"mode":"local"|"remote"}` |
+| Throttle | one binary byte, 0–100 |
+| Horn | one byte: nonzero = held, 0 = released |
+| Direction | write requests one Reverse pulse |
+| Status | JSON with throttle, mode, cal, home, max, calTarget |
+| Calibration | HOME/MAX select, nudge, save, reset |
+
+## Repository layout
+
+- `index.html` — live root PWA, UI v1.10 SC DRAFT
+- `sw.js` — service worker
+- `manifest.json` — PWA manifest
+- `firmware/fw_v1_19/fw_v1_19.ino` — current MG90D firmware draft
+- `firmware/fw_v1_17/` — previous tested MG90S lineage
+- `docs/photos/` — operational prototype photos
+- `docs/WIRING_PROTO_V1.0.md` — wiring reference
 
 ## Safety
 
-The Nano GPIO pins do **not** power the relay coils. `D6` and `D7` drive
-2N2222 transistor stages. Each 5 V relay coil is powered from the 5 V rail
-and must have a flyback diode across the coil.
+The Nano GPIO pins do **not** power the relay coils. D6 and D7 drive 2N2222
+transistor stages; the relay coils use the 5 V rail with flyback protection.
 
-The MG90S is powered from the 5 V rail, with a common ground shared with the
-Nano. Do not power the servo from a GPIO pin.
-
-The hardware track-power cutoff remains the independent emergency backstop.
+The hardware track-power cutoff remains the independent emergency stop.
