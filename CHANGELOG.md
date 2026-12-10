@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-10 — UI v1.11 SC DRAFT · FW v1.19 SC DRAFT
+- Fixed Android long-press browser context menu opening during Horn press-and-hold.
+- Restored explicit context-menu suppression on Horn/Reverse/STOP controls.
+- Added touch gesture suppression to Horn/Reverse controls.
+- Firmware unchanged at FW v1.19.
+
 ## 2026-12-09 — UI v1.10 SC DRAFT · FW v1.19 SC DRAFT
 - MG90D-270 throttle architecture.
 - HOME / STOP = 1000 µs (~3 VAC bench).
