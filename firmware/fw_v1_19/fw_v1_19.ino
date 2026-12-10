@@ -41,7 +41,7 @@
   MG90D calibration:
     - HOME and MAX only.
     - NVS namespace remains "o27d270".
-    - Old "startUs" data, if present from FW v1.18, is ignored.
+    - Any older three-point calibration data is ignored by this two-point control logic.
     - Absolute servo envelope: 500..2500 us.
 */
 
