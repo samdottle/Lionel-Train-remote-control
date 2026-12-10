@@ -1,5 +1,5 @@
-// O27 Controller service worker — UI v1.10 — 2026-12-09
-const CACHE='o27-v1.10';
+// O27 Controller service worker — UI v1.11 — 2026-12-10
+const CACHE='o27-v1.11';
 const STATIC_ASSETS=['./manifest.json','./icon-192.png','./icon-512.png'];
 
 self.addEventListener('install',event=>{
