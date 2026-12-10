@@ -1,5 +1,5 @@
-// O27 Controller service worker — Version 1.6 — 2026-11-12
-const CACHE='o27-v1.9';
+// O27 Controller service worker — UI v1.10 — 2026-12-09
+const CACHE='o27-v1.10';
 const STATIC_ASSETS=['./manifest.json','./icon-192.png','./icon-512.png'];
 
 self.addEventListener('install',event=>{
@@ -20,8 +20,6 @@ self.addEventListener('fetch',event=>{
   const url=new URL(event.request.url);
   if(url.origin!==self.location.origin) return;
 
-  // Network-first for the app shell prevents an old installed PWA from
-  // pinning index.html forever after a GitHub Pages deployment.
   if(event.request.mode==='navigate' || url.pathname.endsWith('/index.html') || url.pathname.endsWith('/')){
     event.respondWith((async()=>{
       try{
