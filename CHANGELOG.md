@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-11 — Safety regression control
+- Added `docs/REGRESSION_TESTS.md` as a formal release gate.
+- BLE-loss STOP in REMOTE mode is mandatory from FW v1.20 onward.
+- Recorded current full-load calibration reference: HOME 1003 µs, MAX 2440 µs.
+
 ## 2026-12-10 — TESTED CURRENT RELEASE
 **UI v1.11 · FW v1.18**
 - User confirmed UI v1.11 and FW v1.18 as the tested current release.
