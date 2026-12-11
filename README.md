@@ -119,6 +119,12 @@ page directories have been removed so only the repository-root PWA is served.
 - `docs/photos/` — operational prototype photos
 - `docs/WIRING_PROTO_V1.0.md` — wiring reference
 
+## Release regression testing
+
+Mandatory release-gating tests are defined in `docs/REGRESSION_TESTS.md`. Beginning with FW v1.20, BLE-loss STOP in REMOTE mode is a required regression test and must pass before a firmware/UI pair can be promoted to TESTED CURRENT RELEASE.
+
+Current installed-hardware calibration reference from full-load testing: **HOME 1003 µs · MAX 2440 µs**.
+
 ## Safety
 
 The Nano GPIO pins do **not** power the relay coils. D6 and D7 drive 2N2222
