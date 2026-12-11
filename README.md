@@ -1,8 +1,6 @@
 # Lionel O27 Controller — Proto V1.0
 
-**Current development pair: UI v1.11 SC DRAFT · FW v1.19 SC DRAFT**
-
-**Last verbally confirmed tested pair:** UI v1.9 + FW v1.17.
+**TESTED CURRENT RELEASE: UI v1.11 · FW v1.18**
 
 <!-- PROTO-HERO-START -->
 <p align="center">
@@ -14,10 +12,10 @@
 <h2 align="center">Operational Proto V1.0</h2>
 
 <p align="center">
-  <strong>Arduino Nano ESP32 · BLE Remote Control · Servo-Driven Throttle</strong>
+  <strong>Arduino Nano ESP32 · BLE Remote Control · MG90D-270 Throttle</strong>
 </p>
 
-The project is a remotely controllable **Lionel AC1803000 O27 train controller**.
+This project is a remotely controllable **Lionel AC1803000 O27 train controller**.
 The original controller housing and manual controls are retained while Bluetooth
 remote operation is added through an Arduino Nano ESP32.
 
@@ -31,45 +29,51 @@ The front panel provides **Whistle**, **Reverse**, **Speed**, **Power On**, and
 </p>
 <!-- PROTO-HERO-END -->
 
-## Current MG90D development
+## Current tested release
 
-The throttle actuator is being changed from the MG90S to a **HOOYIJ MG90D-270**
-positional servo to gain more usable speed-control resolution.
+The current tested pair is:
 
-Current bench calibration supplied by Sam:
+- **UI v1.11**
+- **FW v1.18**
+- **Servo:** HOOYIJ MG90D-270
+- **Observed HOME:** 1000 µs ≈ 3 VAC
+- **Observed MAX:** 2350 µs ≈ 17 VAC
 
-- **HOME / STOP:** 1000 µs ≈ 3 VAC track
-- **MAX:** 2350 µs ≈ 17 VAC track
+FW v1.18 retains the tested HOME / START / MAX throttle architecture:
 
-FW v1.19 removes the separate START point. Throttle is now a direct linear map:
+- 0% = HOME
+- 1–100% = linear START→MAX
+- HOME / START / MAX are retained in firmware and NVS namespace `o27d270`
+- UI v1.11 exposes HOME and MAX calibration controls
 
-- 0% → HOME
-- 100% → MAX
-- every intermediate slider percentage maps proportionally between them
+The firmware absolute MG90D pulse envelope is 500–2500 µs.
 
-The firmware absolute servo envelope is 500–2500 µs.
+## UI v1.11
 
-## UI v1.11 SC DRAFT
+The root Web Bluetooth PWA provides the current tested phone interface.
 
-The root Web Bluetooth PWA restores the **0–100 speed slider**.
+- 0–100 speed slider
+- Slider display updates continuously while dragging
+- One throttle BLE command is sent when the slider is released
+- STOP sends 0% immediately
+- Horn is press-and-hold
+- Android long-press browser menus are suppressed on train-control buttons
+- Reverse is a momentary tap
+- Calibration UI exposes HOME / MAX
+- Service-worker cache: `o27-v1.11-release`
 
-- Slider display updates continuously while dragging.
-- One BLE throttle command is sent when the slider is released.
-- STOP sends 0% immediately.
-- Horn remains press-and-hold; Android long-press browser menus are suppressed on train-control buttons.
-- Reverse remains a momentary tap.
-- Calibration is simplified to **HOME / MAX**.
-- Service-worker cache: `o27-v1.11`.
-
-The published app is:
+The **only published controller URL** is:
 
 https://samdottle.github.io/Lionel-Train-remote-control/
 
-## FW v1.19 SC DRAFT
+Older published page directories (`/v1_5/`, `/v1_6/`, `/v1_7/`, and `/preview/`)
+have been removed.
 
-Authoritative sketch:
+## FW v1.18
 
-`firmware/fw_v1_19/fw_v1_19.ino`
+Authoritative current-release sketch:
+
+`firmware/fw_v1_18/fw_v1_18.ino`
 
 Preserved architecture:
 
@@ -87,7 +91,13 @@ Preserved architecture:
 - Whistle 5 s safety cutoff
 - existing BLE UUIDs and transport protocol
 
-MG90D HOME/MAX calibration is stored in NVS namespace `o27d270`.
+## Development history
+
+FW v1.19 remains in the repository as a **superseded development draft**. It is
+not the current tested release.
+
+Earlier firmware folders are retained as source history. Older published web
+page directories have been removed so only the repository-root PWA is served.
 
 ## BLE API
 
@@ -96,16 +106,16 @@ MG90D HOME/MAX calibration is stored in NVS namespace `o27d270`.
 | Throttle | one binary byte, 0–100 |
 | Horn | one byte: nonzero = held, 0 = released |
 | Direction | write requests one Reverse pulse |
-| Status | JSON with throttle, mode, cal, home, max, calTarget |
-| Calibration | HOME/MAX select, nudge, save, reset |
+| Status | JSON with throttle, mode, cal, home, start, max, calTarget |
+| Calibration | select, nudge, save, reset |
 
 ## Repository layout
 
-- `index.html` — live root PWA, UI v1.11 SC DRAFT
+- `index.html` — current tested root PWA, UI v1.11
 - `sw.js` — service worker
 - `manifest.json` — PWA manifest
-- `firmware/fw_v1_19/fw_v1_19.ino` — current MG90D firmware draft
-- `firmware/fw_v1_17/` — previous tested MG90S lineage
+- `firmware/fw_v1_18/fw_v1_18.ino` — current tested firmware
+- `firmware/fw_v1_19/fw_v1_19.ino` — superseded development draft
 - `docs/photos/` — operational prototype photos
 - `docs/WIRING_PROTO_V1.0.md` — wiring reference
 

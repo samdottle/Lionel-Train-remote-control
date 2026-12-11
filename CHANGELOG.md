@@ -1,30 +1,37 @@
 # Changelog
 
-## 2026-12-10 — UI v1.11 SC DRAFT · FW v1.19 SC DRAFT
+## 2026-12-10 — TESTED CURRENT RELEASE
+**UI v1.11 · FW v1.18**
+- User confirmed UI v1.11 and FW v1.18 as the tested current release.
+- MG90D-270 is the current throttle servo.
+- Observed HOME: 1000 µs (~3 VAC).
+- Observed MAX: 2350 µs (~17 VAC).
+- UI v1.11 retains the 0–100 slider and Android Horn long-press fix.
+- FW v1.18 retains HOME/START/MAX throttle mapping and NVS calibration.
+- Restored FW v1.18 to the repository as the authoritative current-release sketch.
+- Removed obsolete published web pages: `/v1_5/`, `/v1_6/`, `/v1_7/`, and `/preview/`.
+- Repository-root GitHub Pages URL is the only published controller link.
+- FW v1.19 is retained only as a superseded development draft.
+
+## 2026-12-10 — UI v1.11 development
 - Fixed Android long-press browser context menu opening during Horn press-and-hold.
 - Restored explicit context-menu suppression on Horn/Reverse/STOP controls.
 - Added touch gesture suppression to Horn/Reverse controls.
-- Firmware unchanged at FW v1.19.
 
-## 2026-12-09 — UI v1.10 SC DRAFT · FW v1.19 SC DRAFT
-- MG90D-270 throttle architecture.
-- HOME / STOP = 1000 µs (~3 VAC bench).
-- MAX = 2350 µs (~17 VAC bench).
-- Removed separate START calibration and START→MAX compression.
-- 0–100% throttle now maps linearly HOME→MAX.
+## 2026-12-09 — UI v1.10 / FW v1.19 development draft
+- Added MG90D-270 direct HOME→MAX experimental mapping.
 - Restored the 0–100 speed slider.
 - Slider sends one BLE throttle command on release.
-- Calibration UI simplified to HOME / MAX.
-- PWA cache advanced to `o27-v1.10`.
+- This pairing was superseded as the current release by tested UI v1.11 + FW v1.18.
 
-## 2026-12-04 to 2026-12-09 — FW v1.18 SC DRAFT
+## 2026-12-04 — FW v1.18 initial MG90D draft
 - Initial MG90D-270 adaptation from FW v1.17.
 - Added separate MG90D NVS namespace `o27d270`.
 - Limited servo envelope to 500–2500 µs.
-- Retained the earlier HOME/START/MAX mapping for initial testing.
+- Retained HOME/START/MAX mapping.
 
 ## UI v1.9 + FW v1.17
-- Last pair verbally confirmed tested by Sam.
+- Previously tested pair.
 - UI v1.9 used STOP, SLOW 85%, MEDIUM 92%, FAST 100%, minus and plus controls.
 - FW v1.17 used HOME/START/MAX calibration with the MG90S.
 
