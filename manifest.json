@@ -1,7 +1,7 @@
 {
   "name": "O27 Controller",
   "short_name": "O27",
-  "description": "Lionel O27 Controller — UI v1.11 / FW v1.19 MG90D slider control.",
+  "description": "Lionel O27 Controller — tested current release UI v1.11 / FW v1.18 MG90D control.",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#0a0f1e",
